@@ -33,7 +33,7 @@ animation:zoom 20s ease-in-out infinite alternate;
 filter:brightness(0.5);
 }
 
-/* fallback kalau gambar gagal */
+/* fallback */
 .bg::after{
 content:"";
 position:absolute;
@@ -159,7 +159,7 @@ to{opacity:1;}
 </div>
 
 <script>
-let duration = 30000; // 30 detik
+let duration = 8000; // 8 detik (ubah ke 30000 kalau mau 30 detik)
 let startTime = performance.now();
 
 const progressBar = document.getElementById("progress");
@@ -176,9 +176,7 @@ const logs = [
 
 let logIndex = 0;
 
-/* ANIMASI LEBIH SMOOTH (pakai requestAnimationFrame) */
 function updateProgress(now){
-
 let elapsed = now - startTime;
 let progress = Math.min((elapsed / duration) * 100, 100);
 
@@ -199,7 +197,14 @@ setTimeout(()=>{
 document.body.classList.add("fadeOut");
 
 setTimeout(()=>{
-window.location.href = "https://poliponi.github.io/DESKRIPSI/";
+// redirect utama
+window.location.href = "https://poliponi.github.io/DESKRIPSI/index.html";
+
+// fallback kalau gagal
+setTimeout(()=>{
+window.location.replace("https://poliponi.github.io/DESKRIPSI/");
+},1500);
+
 },1000);
 
 },1500);
@@ -210,27 +215,24 @@ return;
 requestAnimationFrame(updateProgress);
 }
 
-/* TERMINAL LIMIT */
 function addLog(text){
 let line = document.createElement("div");
 line.textContent = text;
 terminal.appendChild(line);
 
-// batasi max 5 baris
 if(terminal.children.length > 5){
 terminal.removeChild(terminal.firstChild);
 }
 }
 
-/* HANDLE TAB INACTIVE */
-document.addEventListener("visibilitychange",()=>{
-if(document.hidden){
-startTime = performance.now();
-}
-});
-
-// start
+// START
 requestAnimationFrame(updateProgress);
+
+// BACKUP REDIRECT (anti gagal total)
+setTimeout(()=>{
+window.location.href = "https://poliponi.github.io/DESKRIPSI/";
+},15000);
+
 </script>
 
 </body>
